@@ -384,14 +384,14 @@ def format_pre_alert(event: dict) -> str:
 
     return (
         f"⚡ <b>UPCOMING EVENT — 30 MIN ALERT</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"📌 <b>{name}</b>\n"
         f"{impact_emoji} Impact: <b>{impact}</b>  |  🏷 {category}\n"
         f"🕐 Time: <b>{time_str}</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"📊 Forecast:  <b>{forecast}</b>\n"
         f"📉 Previous:  <b>{previous}</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"⚠️ <i>Expect volatility on XAUUSD at release.</i>\n"
         f"🤖 FOG Gold Intel  |  src: {source}"
     )
@@ -427,17 +427,17 @@ def format_post_event(event: dict) -> str:
 
     return (
         f"📢 <b>EVENT RELEASED — XAUUSD UPDATE</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"📌 <b>{name}</b>\n"
         f"{impact_emoji} Impact: <b>{impact}</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"✅ Actual:    <b>{actual_display}</b>\n"
         f"📊 Forecast:  <b>{forecast}</b>\n"
         f"📉 Previous:  <b>{previous}</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"<b>XAUUSD BIAS:</b>  {bias['emoji']} <b>{bias['direction']}</b> ({bias['strength']})\n"
         f"💬 {bias['reasoning']}\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"📈 Outcome: {outcome}\n"
         f"💪 Strength: {strength}  |  📋 Quality: {quality}\n"
         f"🤖 FOG Gold Intel  |  src: {source}"
@@ -459,14 +459,14 @@ def format_daily_briefing(events: list) -> str:
     if not relevant:
         return (
             f"☀️ <b>DAILY BRIEFING — {today}</b>\n"
-            f"━━━━━━━━━━━━━━━━━━━━\n"
+            f"\n"
             f"✅ No high/medium impact USD events today.\n"
             f"📌 Low volatility session expected for XAUUSD.\n"
             f"🤖 FOG Gold Intel"
         )
 
     lines = [f"☀️ <b>DAILY BRIEFING — {today}</b>",
-             f"━━━━━━━━━━━━━━━━━━━━",
+             f"",
              f"📋 <b>{len(relevant)} XAUUSD-relevant events today:</b>\n"]
 
     for ev in relevant:
@@ -499,7 +499,7 @@ def format_weekly_preview(events: list) -> str:
 
     header = (
         f"📅 <b>WEEKLY XAUUSD EVENT PREVIEW</b>\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"\n"
         f"Week of {week_start.strftime('%d %b')} – {week_end.strftime('%d %b %Y')}\n\n"
     )
 
@@ -549,13 +549,13 @@ def bot_loop():
     # Startup message
     send_telegram(
         "🤖 <b>FOG GOLD INTELLIGENCE — ONLINE</b>\n"
-        "━━━━━━━━━━━━━━━━━━━━\n"
+        "\n"
         "✅ XAUUSD Macro Event Engine active\n"
         "📡 Sources: Forex Factory / MQL5 / FxStreet\n"
         "🔴 High impact + 🟡 Medium impact USD events\n"
         "⚡ 30-min pre-alerts  |  📢 Post-release bias\n"
         "☀️ Daily briefings  |  📅 Weekly previews\n"
-        "━━━━━━━━━━━━━━━━━━━━\n"
+        "\n"
         "Monitoring XAUUSD for you 24/5. 🧠 FOG Trading"
     )
 
